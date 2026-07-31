@@ -5,30 +5,22 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { NavBar } from '@/components/ui/tubelight-navbar';
-import { 
-  Search, 
-  Filter, 
-  Grid3X3, 
-  List, 
-  Star, 
-  Heart, 
-  ShoppingCart,
+import {
+  Search,
+  Filter,
+  Grid3X3,
+  List,
+  Star,
+  Heart,
   Package,
   X,
   ArrowRight,
-  CheckCircle,
   Eye
 } from 'lucide-react';
 import { useProducts } from '@/hooks/useQueries';
 import { formatCurrency } from '@/lib/currency';
 import { Product } from '@/types/database';
 import { useRouter } from 'next/navigation';
-
-// Cart item interface
-interface CartItem {
-  product: Product;
-  quantity: number;
-}
 
 export default function ShopPage() {
   const { data: products = [], isLoading } = useProducts();
@@ -41,80 +33,10 @@ export default function ShopPage() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [showProductModal, setShowProductModal] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
-  
-  // Cart state
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [showCart, setShowCart] = useState(false);
-  const [showCartFeedback, setShowCartFeedback] = useState(false);
-  
+
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(12);
-
-  // Cart functions
-  const addToCart = (product: Product, quantity: number = 1) => {
-    setCart(prevCart => {
-      const existingItem = prevCart.find(item => item.product.id === product.id);
-      if (existingItem) {
-        return prevCart.map(item =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
-        );
-      }
-      return [...prevCart, { product, quantity }];
-    });
-    
-    // Show feedback immediately
-    setShowCartFeedback(true);
-    
-    // Auto-hide after 4 seconds
-    setTimeout(() => setShowCartFeedback(false), 4000);
-    
-    setShowProductModal(false);
-    setSelectedProduct(null);
-  };
-
-  const removeFromCart = (productId: string) => {
-    setCart(prevCart => prevCart.filter(item => item.product.id !== productId));
-  };
-
-  const updateCartQuantity = (productId: string, quantity: number) => {
-    if (quantity <= 0) {
-      removeFromCart(productId);
-      return;
-    }
-    setCart(prevCart =>
-      prevCart.map(item =>
-        item.product.id === productId ? { ...item, quantity } : item
-      )
-    );
-  };
-
-  const cartTotal = useMemo(() => {
-    return cart.reduce((total, item) => total + (item.product.price * item.quantity), 0);
-  }, [cart]);
-
-  const cartItemCount = useMemo(() => {
-    return cart.reduce((total, item) => total + item.quantity, 0);
-  }, [cart]);
-
-  // Load cart from localStorage on component mount
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const savedCart = localStorage.getItem('shop-cart');
-      if (savedCart) {
-        setCart(JSON.parse(savedCart));
-      }
-    }
-  }, []);
-
-  // Save cart to localStorage whenever it changes
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('shop-cart', JSON.stringify(cart));
-    }
-  }, [cart]);
 
   const toggleFavorite = (productId: string) => {
     setFavorites(prev => 
@@ -247,34 +169,7 @@ export default function ShopPage() {
             
             {/* Controls - Stack vertically on mobile */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-              {/* Track Order Button */}
               <Button
-                onClick={() => router.push('/shop/track-order')}
-                className="border-2 border-white/20 text-white hover:bg-white/10 rounded-none h-12 sm:h-14 px-4 sm:px-8 text-sm sm:text-base bg-transparent"
-              >
-                <Search className="w-4 h-4 sm:w-5 sm:h-5 mr-2 sm:mr-3" />
-                Track Order
-              </Button>
-              
-              {/* Cart Button */}
-              <Button
-                onClick={() => setShowCart(true)}
-                className={`border-2 border-orange-400 text-orange-400 hover:bg-orange-400 hover:text-white rounded-none h-12 sm:h-14 px-4 sm:px-8 relative transition-all duration-300 text-sm sm:text-base bg-transparent ${
-                  showCartFeedback ? 'scale-110 shadow-2xl' : ''
-                }`}
-              >
-                <ShoppingCart className={`w-4 h-4 sm:w-5 sm:h-5 mr-2 sm:mr-3 transition-transform duration-300 ${
-                  showCartFeedback ? 'animate-bounce' : ''
-                }`} />
-                Cart
-                {cartItemCount > 0 && (
-                  <Badge className="absolute -top-2 -right-2 bg-orange-500 text-white text-xs px-2 py-1 rounded-none animate-pulse">
-                    {cartItemCount}
-                  </Badge>
-                )}
-              </Button>
-              
-              <Button 
                 onClick={() => setShowFilters(!showFilters)}
                 className="border-2 border-white/20 text-white hover:bg-white/10 rounded-none h-12 sm:h-14 px-4 sm:px-8 text-sm sm:text-base bg-transparent"
               >
@@ -394,11 +289,9 @@ export default function ShopPage() {
               {currentProducts.map((product) => {
                 const stockStatus = getStockStatus(product.stock_quantity, product.min_stock_level);
                 return (
-                  <div 
-                    key={product.id} 
-                    className={`group bg-gray-800 border border-gray-700 rounded-none overflow-hidden hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 cursor-pointer ${
-                      showCartFeedback && cart.some(item => item.product.id === product.id) ? 'ring-2 ring-orange-400 ring-opacity-50' : ''
-                    }`} 
+                  <div
+                    key={product.id}
+                    className="group bg-gray-800 border border-gray-700 rounded-none overflow-hidden hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 cursor-pointer"
                     onClick={() => openProductModal(product)}
                   >
                     <div className="relative">
@@ -490,29 +383,6 @@ export default function ShopPage() {
                         </div>
                         <span className="text-sm text-white/50">(24 reviews)</span>
                       </div>
-                      
-                      {/* Add to Cart Button */}
-                      <Button 
-                        className={`w-full border-0 py-4 text-base font-semibold rounded-none shadow-lg hover:shadow-xl transition-all duration-200 ${
-                          showCartFeedback && cart.some(item => item.product.id === product.id)
-                            ? 'bg-green-500 hover:bg-green-600 text-white'
-                            : 'bg-orange-500 hover:bg-orange-600 text-white'
-                        }`}
-                        disabled={product.stock_quantity === 0}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          addToCart(product);
-                        }}
-                      >
-                        {showCartFeedback && cart.some(item => item.product.id === product.id) ? (
-                          <CheckCircle className="w-5 h-5 mr-3" />
-                        ) : (
-                          <ShoppingCart className="w-5 h-5 mr-3" />
-                        )}
-                        {product.stock_quantity === 0 ? 'Out of Stock' : 
-                         showCartFeedback && cart.some(item => item.product.id === product.id) ? 'Added!' : 'Add to Cart'
-                        }
-                      </Button>
                     </div>
                   </div>
                 );
@@ -609,27 +479,6 @@ export default function ShopPage() {
                         <div className="text-2xl sm:text-3xl lg:text-5xl font-bold text-white mb-4 sm:mb-6 lg:mb-8">
                           {formatCurrency(product.price, 'SLE')}
                         </div>
-                        <Button 
-                          className={`w-full sm:w-auto border-0 py-2 sm:py-3 lg:py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base lg:text-lg font-semibold rounded-none shadow-lg hover:shadow-xl transition-all duration-200 ${
-                            showCartFeedback && cart.some(item => item.product.id === product.id)
-                              ? 'bg-green-500 hover:bg-green-600 text-white'
-                              : 'bg-orange-500 hover:bg-orange-600 text-white'
-                          }`}
-                          disabled={product.stock_quantity === 0}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            addToCart(product);
-                          }}
-                        >
-                          {showCartFeedback && cart.some(item => item.product.id === product.id) ? (
-                            <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 mr-2 sm:mr-3" />
-                          ) : (
-                            <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 mr-2 sm:mr-3" />
-                          )}
-                          {product.stock_quantity === 0 ? 'Out of Stock' : 
-                           showCartFeedback && cart.some(item => item.product.id === product.id) ? 'Added!' : 'Add to Cart'
-                          }
-                        </Button>
                       </div>
                     </div>
                   </div>
@@ -641,7 +490,7 @@ export default function ShopPage() {
           {/* Empty State */}
           {filteredProducts.length === 0 && (
             <div className="text-center py-20">
-              <ShoppingCart className="w-20 h-20 text-white/30 mx-auto mb-6" />
+              <Package className="w-20 h-20 text-white/30 mx-auto mb-6" />
               <h3 className="text-2xl font-light text-white mb-4">No products found</h3>
               <p className="text-white/60 mb-8 text-lg">Try adjusting your search or filter criteria.</p>
               <Button 
@@ -814,18 +663,6 @@ export default function ShopPage() {
                       </div>
                     </div>
                   </div>
-
-                  {/* Quick Actions */}
-                  <div className="space-y-4">
-                    <Button 
-                      className="w-full bg-orange-500 hover:bg-orange-600 text-white border-0 py-4 text-lg font-semibold rounded-none shadow-lg hover:shadow-xl transition-all duration-200"
-                      disabled={selectedProduct.stock_quantity === 0}
-                      onClick={() => addToCart(selectedProduct)}
-                    >
-                      <ShoppingCart className="w-6 h-6 mr-3" />
-                      {selectedProduct.stock_quantity === 0 ? 'Out of Stock' : 'Add to Cart'}
-                    </Button>
-                  </div>
                 </div>
 
                 {/* Right Column - Product Details */}
@@ -981,99 +818,6 @@ export default function ShopPage() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Cart Modal */}
-      {showCart && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-gray-900 border border-gray-700 rounded-none shadow-2xl max-w-md w-full max-h-[90vh] overflow-hidden">
-            <div className="flex items-center justify-between p-6 border-b border-gray-700">
-              <h2 className="text-2xl font-light text-white">Your Cart</h2>
-              <Button onClick={() => setShowCart(false)} className="p-3 hover:bg-gray-800 rounded-none text-white/70 hover:text-white bg-transparent">
-                <X className="w-6 h-6" />
-              </Button>
-            </div>
-            <div className="p-6 overflow-y-auto max-h-[calc(90vh-140px)]">
-              {cart.length === 0 ? (
-                <div className="text-center py-16">
-                  <ShoppingCart className="w-20 h-20 text-white/30 mx-auto mb-6" />
-                  <h3 className="text-2xl font-light text-white mb-4">Your cart is empty</h3>
-                  <p className="text-white/60 mb-8 text-lg">Add some products to make your shopping experience better!</p>
-                  <Button onClick={() => setShowCart(false)} className="bg-orange-500 hover:bg-orange-600 text-white border-0 px-8 py-4 text-lg rounded-none">
-                    Continue Shopping
-                  </Button>
-                </div>
-              ) : (
-                <div className="space-y-6">
-                  {cart.map((item) => (
-                    <div key={item.product.id} className="flex items-center justify-between bg-gray-800 rounded-none p-4">
-                      <div className="flex-1">
-                        <h3 className="text-lg font-medium text-white">{item.product.name}</h3>
-                        <p className="text-white/60">Quantity: {item.quantity}</p>
-                        <p className="text-white/60">Price: {formatCurrency(item.product.price, 'SLE')}</p>
-                      </div>
-                      <div className="flex items-center space-x-3">
-                        <Button
-                          size="icon"
-                          onClick={() => updateCartQuantity(item.product.id, item.quantity - 1)}
-                          className="text-white/50 hover:text-red-400 w-10 h-10 rounded-none bg-transparent"
-                        >
-                          -
-                        </Button>
-                        <span className="text-lg font-medium text-white">{item.quantity}</span>
-                        <Button
-                          size="icon"
-                          onClick={() => updateCartQuantity(item.product.id, item.quantity + 1)}
-                          className="text-white/50 hover:text-green-400 w-10 h-10 rounded-none bg-transparent"
-                        >
-                          +
-                        </Button>
-                        <Button
-                          size="icon"
-                          onClick={() => removeFromCart(item.product.id)}
-                          className="text-white/50 hover:text-red-400 w-10 h-10 rounded-none bg-transparent"
-                        >
-                          <X className="w-5 h-5" />
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
-                  <div className="text-right text-3xl font-light text-white">
-                    Total: {formatCurrency(cartTotal, 'SLE')}
-                  </div>
-                  <Button 
-                    className="w-full bg-orange-500 hover:bg-orange-600 text-white border-0 py-4 text-lg font-semibold rounded-none shadow-lg hover:shadow-xl transition-all duration-200"
-                    onClick={() => router.push('/shop/checkout')}
-                  >
-                    Proceed to Checkout
-                  </Button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Cart Feedback Toast */}
-      {showCartFeedback && (
-        <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-2 duration-500">
-          <div className="bg-green-500 text-white px-6 py-4 rounded-none shadow-2xl border border-green-400 flex items-center space-x-3 min-w-[320px]">
-            <div className="flex-shrink-0">
-              <CheckCircle className="w-6 h-6 text-white" />
-            </div>
-            <div className="flex-1">
-              <p className="font-semibold text-white">Added to Cart!</p>
-              <p className="text-sm text-green-100">Item has been added to your shopping cart</p>
-            </div>
-            <Button
-              size="icon"
-              onClick={() => setShowCartFeedback(false)}
-              className="text-white/80 hover:text-white hover:bg-white/10 rounded-none w-8 h-8 flex-shrink-0 bg-transparent"
-            >
-              <X className="w-4 h-4" />
-            </Button>
           </div>
         </div>
       )}
