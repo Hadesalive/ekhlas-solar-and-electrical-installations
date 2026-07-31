@@ -76,25 +76,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signIn = async (email: string, password: string) => {
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
-      
+
       if (error) {
-        console.error('Sign in error:', error);
         return { error };
       }
-      
-      if (data.user) {
-        console.log('Sign in successful:', data.user.email);
-      }
-      
+
       return { error: null };
-    } catch (error) {
-      console.error('Sign in exception:', error);
-      // Return a generic error for unexpected exceptions
-      return { error: null };
+    } catch {
+      // Return a generic error for unexpected exceptions (e.g. network failure)
+      // so the login UI can show feedback instead of silently doing nothing.
+      return { error: { message: 'An unexpected error occurred. Please try again.' } as AuthError };
     }
   };
 
@@ -108,22 +103,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (error) {
         // Handle sign out error silently
       } else {
-        // Clear user and session state immediately
+        // Clear user and session state immediately.
+        // supabase.auth.signOut() (via the cookie-based createBrowserClient)
+        // already clears the real sb-* auth cookies itself.
         setUser(null);
         setSession(null);
-        
-        // Clear specific Supabase cookies that might persist
-        const cookiesToClear = [
-          'supabase-auth-token',
-          'sb-access-token', 
-          'sb-refresh-token',
-          'supabase-auth-token-0',
-          'supabase-auth-token-1'
-        ];
-        
-        cookiesToClear.forEach(cookieName => {
-          document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${window.location.hostname}`;
-        });
       }
     } catch {
       // Handle sign out error silently
