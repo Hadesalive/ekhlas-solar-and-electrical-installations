@@ -17,7 +17,6 @@ import {
 } from "@mui/icons-material"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/contexts/AuthContext"
-import { useUserRole } from "@/hooks/useUserRole"
 import { useRouter } from "next/navigation"
 import { MobileMenu } from "./MobileMenu"
 
@@ -43,7 +42,6 @@ export function NavBar({ className }: NavBarProps) {
   
   // Authentication context
   const { user, signOut } = useAuth()
-  const { role } = useUserRole()
   const router = useRouter()
   const userMenuRef = useRef<HTMLDivElement>(null)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
@@ -207,11 +205,6 @@ export function NavBar({ className }: NavBarProps) {
                         <h3 className="text-sm font-semibold text-white mb-1">
                           {user.email?.split('@')[0] || 'User'}
                         </h3>
-                        {role && (
-                          <p className="text-xs text-gray-300 capitalize">
-                            {role}
-                          </p>
-                        )}
                       </div>
                       
                       <div className="space-y-2">
