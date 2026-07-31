@@ -19,6 +19,12 @@
 - Commit after every task (small, working commits — this repo's git history starts from this plan).
 - Never run destructive git commands (`reset --hard`, `push --force`) without explicit confirmation — not needed anywhere in this plan.
 
+## Execution Corrections
+
+Gaps found and resolved during implementation (not anticipated when this plan was written):
+
+- **Task 5:** `src/components/ui/tubelight-navbar.tsx` (the main site nav, out of every task's file list) turned out to import `useUserRole` and display the role as a cosmetic label in its user-menu dropdown. Task 5's implementer caught this via the brief's own verification grep before deleting `useUserRole.ts`, and the fix — stripping the import, the hook call, and the conditional role-label JSX block (3 lines total, nothing else in the file touched) — was authorized and folded into Task 5's commit.
+
 ---
 
 ### Task 1: Delete the customer portal
