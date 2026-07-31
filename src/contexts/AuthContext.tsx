@@ -9,7 +9,6 @@ interface AuthContextType {
   session: Session | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>;
-  signUp: (email: string, password: string, metadata?: any) => Promise<{ error: AuthError | null }>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error: AuthError | null }>;
 }
@@ -99,46 +98,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const signUp = async (email: string, password: string, metadata?: any) => {
-    try {
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: metadata || {}
-        }
-      });
-      
-      if (!error && data.user) {
-        // Create user record in our users table
-        try {
-          await supabase
-            .from('users')
-            .insert({
-              id: data.user.id,
-              email: data.user.email,
-              first_name: metadata?.first_name || data.user.email?.split('@')[0] || 'User',
-              last_name: metadata?.last_name || '',
-              role: metadata?.role || 'staff',
-              status: 'active',
-              password_hash: 'auth_user',
-              created_at: new Date().toISOString(),
-              updated_at: new Date().toISOString()
-            });
-
-          // Handle user creation silently
-        } catch {
-          // Handle user creation error silently
-        }
-      }
-      
-      return { error };
-    } catch {
-      // Handle sign up error silently
-      return { error: null };
-    }
-  };
-
   const signOut = async () => {
     try {
       // Set loading state
@@ -192,10 +151,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     session,
     loading,
     signIn,
-    signUp,
     signOut,
     resetPassword,
-  }), [user, session, loading, signIn, signUp, signOut, resetPassword]);
+  }), [user, session, loading, signIn, signOut, resetPassword]);
 
   return (
     <AuthContext.Provider value={value}>

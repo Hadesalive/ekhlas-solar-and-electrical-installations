@@ -1,64 +1,30 @@
 "use client";
 
 import { useState, useEffect, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
-import { useUserRole } from '@/hooks/useUserRole';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Sun, Mail, Lock, Eye, EyeOff, Building2, User } from 'lucide-react';
+import { Sun, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 
 function LoginContent() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [userRole, setUserRole] = useState<'admin' | 'customer'>('admin');
-  
-  const searchParams = useSearchParams();
-
-  // Read role from URL parameters
-  useEffect(() => {
-    const roleParam = searchParams.get('role');
-    if (roleParam === 'customer' || roleParam === 'admin') {
-      setUserRole(roleParam);
-    }
-  }, [searchParams]);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const { signIn, user, loading } = useAuth();
-  const { role, loading: roleLoading } = useUserRole();
   const router = useRouter();
 
-  // Redirect if already logged in and role is loaded
   useEffect(() => {
-    console.log('🔍 Login redirect check:', { 
-      loading, 
-      roleLoading, 
-      user: !!user, 
-      userId: user?.id, 
-      userEmail: user?.email,
-      role,
-      readyToRedirect: !loading && !roleLoading && user && role 
-    });
-    
-    if (!loading && !roleLoading && user && role) {
-      console.log('✅ Redirecting user with role:', role);
-      if (role === 'customer') {
-        console.log('👤 Redirecting to customer portal');
-        router.push('/customer-portal');
-      } else if (role === 'admin' || role === 'staff') {
-        console.log('🔧 Redirecting to dashboard');
-        router.push('/dashboard');
-      }
-      // If role is something else, don't redirect - let them stay on login
-    } else if (!loading && !roleLoading && user && !role) {
-      console.log('⚠️ User authenticated but no role found');
+    if (!loading && user) {
+      router.push('/dashboard');
     }
-  }, [user, loading, role, roleLoading, router]);
+  }, [user, loading, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,24 +38,20 @@ function LoginContent() {
     }
 
     try {
-      // Use the actual signIn function from AuthContext
       const { error } = await signIn(email, password);
-      
+
       if (error) {
         setError(error.message);
-      } else {
-        // Success - the useEffect will handle the redirect based on user role
       }
-    } catch (err) {
-      console.error('Login error:', err);
+      // Success - the useEffect above handles the redirect.
+    } catch {
       setError('An unexpected error occurred. Please try again.');
     }
-    
+
     setIsLoading(false);
   };
 
-  // Show loading spinner while checking auth state or role
-  if (loading || roleLoading) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="flex items-center space-x-2">
@@ -102,11 +64,9 @@ function LoginContent() {
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background gradient overlay for sophistication */}
       <div className="absolute inset-0 bg-gradient-to-br from-gray-900/50 via-black to-black"></div>
-      
+
       <div className="w-full max-w-md relative z-10">
-        {/* Logo and Brand */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
             <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-2xl">
@@ -115,11 +75,10 @@ function LoginContent() {
           </div>
           <h1 className="text-3xl font-extralight text-white mb-2">Welcome Back</h1>
           <p className="text-white/70 font-light">
-            Sign in to your UPS Systems account
+            Sign in to your Ekhlas Solar admin account
           </p>
         </div>
 
-        {/* Login Form */}
         <Card className="bg-gray-900/80 backdrop-blur-md border border-gray-800/50 shadow-2xl">
           <CardHeader className="space-y-1 pb-4">
             <CardTitle className="text-2xl font-light text-center text-white">
@@ -128,7 +87,6 @@ function LoginContent() {
           </CardHeader>
           <CardContent className="space-y-4">
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Error Message */}
               {error && (
                 <div className="bg-gradient-to-r from-red-900/20 to-red-800/20 border border-red-700/50 text-red-200 p-3 rounded-lg backdrop-blur-sm">
                   <div className="flex items-center space-x-2">
@@ -140,40 +98,6 @@ function LoginContent() {
                 </div>
               )}
 
-              {/* Role Selection */}
-              <div className="space-y-2">
-                <Label className="text-sm font-medium text-white/80">
-                  Sign in as
-                </Label>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setUserRole('admin')}
-                    className={`flex items-center justify-center space-x-2 p-3 rounded-lg border-2 transition-all duration-200 ${
-                      userRole === 'admin'
-                        ? 'border-orange-500 bg-orange-500/20 text-orange-400 shadow-lg'
-                        : 'border-gray-700 text-gray-400 hover:border-gray-600 hover:text-gray-300 hover:bg-gray-800/50'
-                    }`}
-                  >
-                    <Building2 className="w-5 h-5" />
-                    <span className="font-medium">Admin</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setUserRole('customer')}
-                    className={`flex items-center justify-center space-x-2 p-3 rounded-lg border-2 transition-all duration-200 ${
-                      userRole === 'customer'
-                        ? 'border-orange-500 bg-orange-500/20 text-orange-400 shadow-lg'
-                        : 'border-gray-700 text-gray-400 hover:border-gray-600 hover:text-gray-300 hover:bg-gray-800/50'
-                    }`}
-                  >
-                    <User className="w-5 h-5" />
-                    <span className="font-medium">Customer</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Email Field */}
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-sm font-medium text-white/80">
                   Email Address
@@ -193,7 +117,6 @@ function LoginContent() {
                 </div>
               </div>
 
-              {/* Password Field */}
               <div className="space-y-2">
                 <Label htmlFor="password" className="text-sm font-medium text-white/80">
                   Password
@@ -221,17 +144,15 @@ function LoginContent() {
                 </div>
               </div>
 
-              {/* Forgot Password Link */}
               <div className="text-right">
-                <Link 
-                  href="/auth/forgot-password" 
+                <Link
+                  href="/auth/forgot-password"
                   className="text-sm text-orange-400 hover:text-orange-300 font-medium transition-colors"
                 >
                   Forgot your password?
                 </Link>
               </div>
 
-              {/* Sign In Button */}
               <Button
                 type="submit"
                 disabled={isLoading}
@@ -243,30 +164,16 @@ function LoginContent() {
                     <span>Signing in...</span>
                   </div>
                 ) : (
-                  `Sign In as ${userRole === 'admin' ? 'Admin' : 'Customer'}`
+                  'Sign In'
                 )}
               </Button>
             </form>
-
-            {/* Sign Up Link */}
-            <div className="text-center pt-4 border-t border-gray-800/50">
-              <p className="text-sm text-gray-400">
-                Don&apos;t have an account?{' '}
-                <Link 
-                  href="/auth/signup" 
-                  className="text-orange-400 hover:text-orange-300 font-medium transition-colors"
-                >
-                  Sign up here
-                </Link>
-              </p>
-            </div>
           </CardContent>
         </Card>
 
-        {/* Footer */}
         <div className="text-center mt-8">
           <p className="text-sm text-gray-500">
-            © 2024 UPS Systems Rescue. All rights reserved.
+            © 2026 Ekhlas Solar & Electrical Installations Company. All rights reserved.
           </p>
         </div>
       </div>
