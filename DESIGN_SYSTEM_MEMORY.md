@@ -220,4 +220,4 @@ className={`rounded-xl ${
 
 ---
 
-**Remember: When in doubt, check the settings page first! It's the design system reference.**
+**Remember: When in doubt, check `ProductsTab.tsx` first! It's the design system reference.**
