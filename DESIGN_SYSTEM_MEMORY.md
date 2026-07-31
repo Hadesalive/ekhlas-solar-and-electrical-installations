@@ -214,9 +214,9 @@ className={`rounded-xl ${
 
 ## 📚 **Reference Files:**
 
-- **Settings Page**: `src/app/dashboard/settings/page.tsx` - Source of truth for design
-- **Customer Details**: `src/app/dashboard/customers/[id]/page.tsx` - Example of correct implementation
-- **Maintenance Components**: `src/components/dashboard/Maintenance*.tsx` - Fixed components
+- **Products Tab**: `src/components/dashboard/ProductsTab.tsx` - Source of truth for dashboard design
+- **Portfolio Tab**: `src/components/dashboard/PortfolioTab.tsx` - Example of correct implementation
+- **Product Form Modal**: `src/components/dashboard/ProductFormModal.tsx` - Modal styling reference
 
 ---
 

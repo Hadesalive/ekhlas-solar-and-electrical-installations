@@ -20,40 +20,36 @@ Client-side (`NEXT_PUBLIC_*`, required for the app to boot — see [env.example]
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
 Server-only (not in `env.example`, required for specific routes — must be set manually in `.env.local`/Vercel):
-- `SUPABASE_SERVICE_ROLE_KEY` — used by admin API routes ([src/app/api/admin/create-user/route.ts](src/app/api/admin/create-user/route.ts)) that need to bypass RLS.
 - `BLOB_READ_WRITE_TOKEN` — consumed implicitly by the `@vercel/blob` SDK in [src/lib/blob.ts](src/lib/blob.ts) for media uploads.
 
 ## Architecture
 
 Next.js 15 App Router + React 19 + TypeScript, styled with Tailwind CSS 3 and shadcn/ui ("new-york" style, see [components.json](components.json)). Path alias `@/*` → `src/*`.
 
-### Three route realms under `src/app/`
+### Two route realms under `src/app/`
 
-- **Public marketing/e-commerce**: `/`, `/portfolio`, `/shop` (+ `/shop/cart`, `/shop/checkout`, `/shop/track-order`).
-- **`/dashboard`** — internal admin/staff app (products, orders, customers, tickets, maintenance, settings). [src/app/dashboard/settings/page.tsx](src/app/dashboard/settings/page.tsx) is the canonical styling reference (see Design system below).
-- **`/customer-portal`** — self-service portal for customers (solar systems, tickets, order history). Gated in [src/app/customer-portal/layout.tsx](src/app/customer-portal/layout.tsx), which allows roles `customer`, `admin`, and `manager`, and redirects `staff` back to `/dashboard`.
-- **`/auth`** — login/signup/forgot-password, shared by all roles (role is passed as a query param).
+- **Public site**: `/` (landing page), `/portfolio` (+ `/portfolio/[id]`), `/shop` (product catalog — browsing only, no cart/checkout), and `/auth` (login + forgot-password for the single admin account; there is no signup route).
+- **`/dashboard`** — single-admin app, gated by both the middleware (below) and a client-side redirect in [src/app/dashboard/page.tsx](src/app/dashboard/page.tsx) (`useAuth()` → redirect to `/auth/login` if no user). It has exactly two tabs, toggled by local `useState` rather than sub-routes: [src/components/dashboard/ProductsTab.tsx](src/components/dashboard/ProductsTab.tsx) and [src/components/dashboard/PortfolioTab.tsx](src/components/dashboard/PortfolioTab.tsx), plus a shared [src/components/dashboard/ProductFormModal.tsx](src/components/dashboard/ProductFormModal.tsx) for create/edit.
 
-### Auth & authorization — important gotcha
+There is no `/customer-portal`, no multi-role system, and no signup flow — those were removed. The single admin user is created directly in the Supabase dashboard (Authentication → Users), not through the app.
 
-[middleware.ts](middleware.ts) has `STRICT_SECURITY_MODE = false`. With it off, the middleware only checks for the *presence* of any cookie and does not verify a real Supabase session, so it is not the actual access-control boundary. Real authorization happens client-side:
-- [src/contexts/AuthContext.tsx](src/contexts/AuthContext.tsx) wraps Supabase Auth (`supabase.auth.*`) and exposes `user`/`session`.
-- [src/hooks/useUserRole.ts](src/hooks/useUserRole.ts) separately queries the `users` table for the app-level role (`admin` | `staff` | `customer`, sometimes `manager`) — this is distinct from the Supabase Auth user itself.
-- Route protection is done per-layout/page (e.g. `customer-portal/layout.tsx`) or via [src/components/auth/ProtectedRoute.tsx](src/components/auth/ProtectedRoute.tsx), which only checks "is there a Supabase session," not role.
+### Auth & authorization
 
-When adding new protected pages/routes, follow the existing pattern of checking `user` + `role` together client-side rather than relying on the middleware.
+[src/middleware.ts](src/middleware.ts) (note: under `src/`, not the project root — required by Next.js because the app router lives at `src/app`; a stale copy at the project root would never execute) does a real check: for any request under `/dashboard/:path*`, it builds a `createServerClient` from `@supabase/ssr` and calls `supabase.auth.getUser()`; if there's no authenticated user it redirects to `/auth/login`. All other paths pass through untouched. This is the actual access-control boundary for `/dashboard`.
+
+Client-side, [src/contexts/AuthContext.tsx](src/contexts/AuthContext.tsx) wraps Supabase Auth (`supabase.auth.*`) and exposes `user`/`session`/`signIn`/`signOut`/`resetPassword`; the dashboard page also checks `user` itself (see above) as a second layer, mainly to drive its own loading/redirect UI. There is only one account type — no `role` column, no `users` table, no `useUserRole` hook, no `ProtectedRoute` component. When adding new protected pages, just gate them on `useAuth()`'s `user`; the middleware matcher already covers everything under `/dashboard`.
 
 ### Data layer
 
-- [src/lib/supabase.ts](src/lib/supabase.ts) creates the browser Supabase client from the anon key. Admin-only server routes create their own client with the service role key inline (see `api/admin/create-user`).
-- [src/services/api.ts](src/services/api.ts) is a large file of static service classes (`ProductService`, `CustomerService`, `OrderService`, `SolarSystemService`, `AnalyticsService`, etc.) that wrap Supabase queries — this is the data-access layer; components should not call `supabase.from(...)` directly outside of contexts/hooks.
-- [src/hooks/useQueries.ts](src/hooks/useQueries.ts) wraps those services in TanStack Query hooks (`useProducts`, `useCreateProduct`, etc.), with mutations invalidating the relevant query keys. Feature-specific data hooks (`useCustomerPortal`, `usePortfolio`, `useAdvancedFeatures`, `useSearch`, `useNotifications`) follow the same service → hook layering.
-- [src/types/database.ts](src/types/database.ts) mirrors the Postgres schema. Tables with joined/related data used in detail views have a parallel `DatabaseX` type (e.g. `DatabaseOrder extends Order` adds `customers`/`order_items`).
-- [src/schemas/](src/schemas/) holds Zod schemas used with `react-hook-form` via `@hookform/resolvers`.
+- [src/lib/supabase.ts](src/lib/supabase.ts) creates the browser Supabase client from the anon key. There are no server-only Supabase clients or service-role usage anywhere in the app.
+- [src/services/api.ts](src/services/api.ts) now contains a single static service class, `ProductService` (CRUD for `products` plus `getCategories`/`createCategory`/`updateCategory`/`deleteCategory` for `product_categories`) — this is the data-access layer for products; components should not call `supabase.from(...)` directly outside of contexts/hooks.
+- [src/hooks/useQueries.ts](src/hooks/useQueries.ts) wraps `ProductService` in 9 TanStack Query hooks (`useProducts`, `useProduct`, `useProductCategories`, `useCreateCategory`, `useUpdateCategory`, `useDeleteCategory`, `useCreateProduct`, `useUpdateProduct`, `useDeleteProduct`), with mutations invalidating the relevant query keys. Portfolio data has its own hook file, [src/hooks/usePortfolio.ts](src/hooks/usePortfolio.ts), which calls `supabase.from('portfolio_projects'|'portfolio_features'|'portfolio_testimonials')` directly inside TanStack Query hooks rather than going through a service class in `api.ts` — follow that existing pattern for portfolio-specific queries rather than adding portfolio methods to `ProductService`.
+- [src/types/database.ts](src/types/database.ts) now only defines `Product` and `ProductCategory` (mirroring the `products`/`product_categories` tables). Portfolio types (`PortfolioProject`, `PortfolioFeature`, `PortfolioTestimonial`) live alongside their hooks in `usePortfolio.ts` instead.
+- [src/schemas/](src/schemas/) holds Zod schemas used with `react-hook-form` via `@hookform/resolvers` (currently just `portfolio.ts`).
 
 ### Database
 
-[database/schema.sql](database/schema.sql) is the base schema (~20 tables: users/auth, products/inventory, customers/solar_systems/maintenance_records, orders/order_items, analytics tables, notifications/alerts, activity/system logs). There is **no migration framework/CLI** — schema changes ship as standalone `.sql` files in `database/` (e.g. `product_media_migration.sql`, `customer_portal_migration.sql`, `sierra_leone_migration.sql`) that must be pasted into the Supabase SQL editor manually and applied in the order they were introduced. When changing the schema, add a new dated/descriptive `.sql` file rather than editing `schema.sql` in place, unless you are also updating a fresh-install path.
+[database/schema.sql](database/schema.sql) is the original base schema from the pre-rebrand template — it still defines all ~20 tables of the old multi-role, multi-feature system (`users`, `customers`, `solar_systems`, `orders`, `maintenance_records`, analytics/notification/log tables, etc.), plus `products`/`product_categories`. It predates this plan and was not rewritten, so **run it only for a from-scratch install** — for an existing installation created from the old schema, run [database/retire_legacy_tables.sql](database/retire_legacy_tables.sql) instead, which `DROP TABLE ... CASCADE`s the 19 now-unused tables and leaves exactly 5: `products`, `product_categories`, `portfolio_projects`, `portfolio_features`, `portfolio_testimonials`. Note that `schema.sql` itself does not define the three `portfolio_*` tables or the product media columns (`primary_image_url`, `video_urls`, `media_metadata`) the app actually uses — those come from separate standalone files, [database/seed_portfolio_data.sql](database/seed_portfolio_data.sql) and [database/product_media_migration.sql](database/product_media_migration.sql) respectively. There is **no migration framework/CLI** — schema changes ship as standalone `.sql` files in `database/` that must be pasted into the Supabase SQL editor manually and applied in the order they were introduced.
 
 ### Media uploads
 
@@ -61,8 +57,8 @@ When adding new protected pages/routes, follow the existing pattern of checking 
 
 ### Design system conventions
 
-The dashboard/customer-portal UI follows strict conventions documented in [DESIGN_SYSTEM_MEMORY.md](DESIGN_SYSTEM_MEMORY.md). Key points when writing or editing dashboard-style UI:
+The dashboard UI follows strict conventions documented in [DESIGN_SYSTEM_MEMORY.md](DESIGN_SYSTEM_MEMORY.md). Key points when writing or editing dashboard-style UI:
 - Cards: `bg-white dark:bg-gray-800 border-0 shadow-lg hover:shadow-xl transition-all duration-200` — never plain `border border-gray-200`.
 - Outline buttons: hover state fills with the button's own color (e.g. `hover:bg-blue-600 hover:text-white`), **not** `hover:bg-gray-50` (causes a white-background flash) and not the older `hover:text-gray-900` pattern.
 - Every color/background class needs a `dark:` counterpart; theme must be read from `useTheme()` ([src/contexts/ThemeContext.tsx](src/contexts/ThemeContext.tsx)) and never hard-forced.
-- [src/app/dashboard/settings/page.tsx](src/app/dashboard/settings/page.tsx) is the source of truth to copy patterns from when in doubt.
+- [src/components/dashboard/ProductsTab.tsx](src/components/dashboard/ProductsTab.tsx), [src/components/dashboard/PortfolioTab.tsx](src/components/dashboard/PortfolioTab.tsx), and [src/components/dashboard/ProductFormModal.tsx](src/components/dashboard/ProductFormModal.tsx) are the source of truth to copy patterns from when in doubt.
