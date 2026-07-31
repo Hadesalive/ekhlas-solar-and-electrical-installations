@@ -8,8 +8,8 @@ import QueryProvider from "@/providers/QueryProvider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "UPS Systems Rescue",
-  description: "Solar Energy Management & Analytics Platform",
+  title: "Ekhlas Solar",
+  description: "Solar & electrical installation services in Freetown, Sierra Leone.",
 };
 
 export default function RootLayout({

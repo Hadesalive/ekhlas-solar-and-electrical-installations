@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowForward, Phone, Email, LocationOn, Schedule, WhatsApp } from "@mui/icons-material";
+import { ArrowForward, Phone, LocationOn, Schedule, WhatsApp } from "@mui/icons-material";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -48,7 +48,7 @@ const ContactSection = () => {
       const encodedMessage = encodeURIComponent(whatsappMessage);
       
       // WhatsApp API URL with the Sierra Leone number
-      const whatsappUrl = `https://wa.me/23274762243?text=${encodedMessage}`;
+      const whatsappUrl = `https://wa.me/23277593479?text=${encodedMessage}`;
       
       // Open WhatsApp with the pre-filled message
       window.open(whatsappUrl, '_blank');
@@ -240,29 +240,18 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <div className="text-base sm:text-lg font-medium text-white mb-1">Phone</div>
-                    <div className="text-sm sm:text-base text-white/70">+232 74 762 243</div>
+                    <div className="text-sm sm:text-base text-white/70">+232 77 593 479</div>
                     <div className="text-sm sm:text-base text-white/70">Available 24/7</div>
                   </div>
                 </div>
-                
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gray-800 rounded-none flex items-center justify-center flex-shrink-0">
-                    <Email className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                  </div>
-                  <div>
-                    <div className="text-base sm:text-lg font-medium text-white mb-1">Email</div>
-                    <div className="text-sm sm:text-base text-white/70">info@upssystemsrescue.com</div>
-                    <div className="text-sm sm:text-base text-white/70">support@upssystemsrescue.com</div>
-                  </div>
-                </div>
-                
+
                 <div className="flex items-start gap-3 sm:gap-4">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gray-800 rounded-none flex items-center justify-center flex-shrink-0">
                     <LocationOn className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                   <div>
                     <div className="text-base sm:text-lg font-medium text-white mb-1">Address</div>
-                    <div className="text-sm sm:text-base text-white/70">3 Benjamin Lane</div>
+                    <div className="text-sm sm:text-base text-white/70">13A Sander Street, Middle Floor</div>
                     <div className="text-sm sm:text-base text-white/70">Freetown, Sierra Leone</div>
                   </div>
                 </div>
@@ -293,7 +282,7 @@ const ContactSection = () => {
                 Prefer to chat directly? Send us a WhatsApp message for instant response.
               </p>
               <Button 
-                onClick={() => window.open('https://wa.me/23274762243?text=Hi! I\'m interested in solar services.', '_blank')}
+                onClick={() => window.open('https://wa.me/23277593479?text=Hi! I\'m interested in solar services.', '_blank')}
                 className="w-full bg-green-600 hover:bg-green-700 text-white border-0 py-3 sm:py-4 text-sm sm:text-base font-medium rounded-none shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105"
               >
                 <WhatsApp className="mr-2 w-4 h-4" />
@@ -310,7 +299,7 @@ const ContactSection = () => {
                 For urgent maintenance or emergency repairs, call our 24/7 hotline.
               </p>
               <div className="text-xl sm:text-2xl font-medium text-white mb-2">
-                +232 74 762 243
+                +232 77 593 479
               </div>
               <div className="text-xs sm:text-sm text-white/60">
                 Available 24 hours, 7 days a week

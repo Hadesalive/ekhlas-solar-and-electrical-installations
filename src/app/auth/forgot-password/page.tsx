@@ -142,7 +142,7 @@ export default function ForgotPasswordPage() {
         {/* Footer */}
         <div className="text-center mt-8">
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            © 2024 UPS Systems Rescue. All rights reserved.
+            © 2026 Ekhlas Solar & Electrical Installations Company. All rights reserved.
           </p>
         </div>
       </div>

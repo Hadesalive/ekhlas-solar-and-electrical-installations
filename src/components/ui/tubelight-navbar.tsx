@@ -135,7 +135,7 @@ export function NavBar({ className }: NavBarProps) {
             {/* Company Logo/Name */}
             <div className="flex items-center">
               <h1 className="text-lg sm:text-xl md:text-2xl font-light text-white">
-                UPS Systems <span className="text-orange-400">Rescue</span>
+                Ekhlas <span className="text-orange-400">Solar</span>
               </h1>
 
             </div>
