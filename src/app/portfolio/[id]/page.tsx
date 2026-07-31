@@ -5,15 +5,14 @@ import { useParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { NavBar } from '@/components/ui/tubelight-navbar';
-import { 
-  ArrowLeft, 
-  Calendar, 
-  MapPin, 
-  Star, 
+import {
+  ArrowLeft,
+  Calendar,
+  MapPin,
+  Star,
   CheckCircle,
   ExternalLink,
   Phone,
-  Mail,
   MessageCircle
 } from 'lucide-react';
 import { usePortfolioProject } from '@/hooks/usePortfolio';
@@ -316,15 +315,11 @@ export default function PortfolioDetailsPage() {
               <div className="space-y-4">
                 <div className="flex items-center gap-3 text-white/80">
                   <Phone className="w-5 h-5 text-orange-400" />
-                  <span>+232 88 123 456</span>
-                </div>
-                <div className="flex items-center gap-3 text-white/80">
-                  <Mail className="w-5 h-5 text-orange-400" />
-                  <span>info@upssystemsrescue.com</span>
+                  <span>+232 77 593 479</span>
                 </div>
                 <div className="flex items-center gap-3 text-white/80">
                   <MessageCircle className="w-5 h-5 text-orange-400" />
-                  <span>WhatsApp: +232 88 123 456</span>
+                  <span>WhatsApp: +232 77 593 479</span>
                 </div>
               </div>
               
