@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { X, Add, Edit } from "@mui/icons-material";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -71,7 +71,7 @@ export default function ProductFormModal({ open, editingProduct, onClose }: Prod
       });
       setProductMedia([]);
     }
-  }, [editingProduct]);
+  }, [editingProduct, open]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -81,6 +81,23 @@ export default function ProductFormModal({ open, editingProduct, onClose }: Prod
     setProductMedia([]);
     onClose();
   };
+
+  // Memoized so ProductMediaUpload (which resets its internal media state
+  // via a useEffect keyed on [initialMedia]) doesn't see a "new" array on
+  // every render and wipe the in-progress upload preview mid-edit.
+  const initialMedia = useMemo(
+    () =>
+      editingProduct
+        ? (editingProduct.image_urls?.map((url, index) => ({
+            id: `existing-${index}`,
+            url,
+            type: 'image' as const,
+            alt: `${editingProduct.name} image ${index + 1}`,
+            isPrimary: url === editingProduct.primary_image_url || index === 0
+          })) || [])
+        : [],
+    [editingProduct]
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -271,15 +288,7 @@ export default function ProductFormModal({ open, editingProduct, onClose }: Prod
 
             <ProductMediaUpload
               onMediaChange={setProductMedia}
-              initialMedia={editingProduct ?
-                (editingProduct.image_urls?.map((url, index) => ({
-                  id: `existing-${index}`,
-                  url,
-                  type: 'image' as const,
-                  alt: `${editingProduct.name} image ${index + 1}`,
-                  isPrimary: url === editingProduct.primary_image_url || index === 0
-                })) || []) : []
-              }
+              initialMedia={initialMedia}
             />
           </div>
 
