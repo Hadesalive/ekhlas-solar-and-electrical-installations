@@ -15,28 +15,28 @@ const services = [
     icon: Lightbulb,
     title: "Solar Installation",
     description: "Professional installation of high-efficiency solar panels for residential and commercial properties.",
-    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.pexels.com/photos/8853536/pexels-photo-8853536.jpeg?auto=compress&cs=tinysrgb&w=800",
     features: ["Custom system design", "Professional installation", "25-year warranty"]
   },
   {
     icon: Build,
     title: "Maintenance & Repair",
     description: "Regular maintenance services to ensure your solar system operates at peak efficiency.",
-    image: "https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.pexels.com/photos/35237907/pexels-photo-35237907.jpeg?auto=compress&cs=tinysrgb&w=800",
     features: ["Performance monitoring", "Cleaning services", "Component replacement"]
   },
   {
     icon: Settings,
     title: "Consultation & Design",
     description: "Expert advice and custom system design tailored to your specific energy needs and property.",
-    image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.pexels.com/photos/3862135/pexels-photo-3862135.jpeg?auto=compress&cs=tinysrgb&w=800",
     features: ["Energy audit", "System sizing", "ROI analysis"]
   },
   {
     icon: Emergency,
     title: "Emergency Services",
     description: "24/7 emergency repair services for critical system failures and urgent maintenance needs.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=800",
     features: ["24/7 availability", "Rapid response", "Emergency repairs"]
   }
 ];
@@ -44,16 +44,15 @@ const services = [
 const ServicesSection = () => {
   return (
     <section id="services" className="py-20 sm:py-24 md:py-32 bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6">
         {/* Section Header - Tesla style */}
         <div className="text-center mb-16 sm:mb-20 md:mb-24">
           <div className="inline-flex items-center space-x-2 bg-orange-500/20 backdrop-blur-md text-orange-400 px-6 sm:px-8 py-3 sm:py-4 rounded-none text-sm font-medium mb-12 sm:mb-16 border border-orange-500/30 shadow-2xl">
             <CheckCircle className="w-5 h-5" />
             <span>Our Services</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extralight text-white mb-12 sm:mb-16 leading-tight tracking-tight drop-shadow-2xl">
-            Complete Solar
-            <br />
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl font-extralight text-white mb-12 sm:mb-16 leading-tight tracking-tight drop-shadow-2xl">
+            Complete Solar{' '}
             <span className="font-light text-orange-400">Solutions</span>
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed font-light drop-shadow-lg px-4">
@@ -65,23 +64,23 @@ const ServicesSection = () => {
         {/* Services Grid - Clean Tesla style */}
         <div className="space-y-16 sm:space-y-20">
           {services.map((service, index) => (
-            <div key={index} className={`grid lg:grid-cols-2 gap-12 sm:gap-16 items-center ${
-              index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''
+            <div key={index} className={`grid md:grid-cols-2 gap-12 sm:gap-16 items-center ${
+              index % 2 === 1 ? 'md:grid-flow-col-dense' : ''
             }`}>
               {/* Service Image */}
-              <div className={`${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
+              <div className={`${index % 2 === 1 ? 'md:col-start-2' : ''}`}>
                 <div className="relative overflow-hidden rounded-2xl shadow-2xl">
-                  <img 
-                    src={service.image} 
+                  <img
+                    src={service.image}
                     alt={service.title}
-                    className="w-full h-64 sm:h-80 md:h-96 lg:h-[400px] object-cover hover:scale-105 transition-transform duration-700"
+                    className="w-full h-64 sm:h-80 md:h-96 lg:h-[400px] 2xl:h-[480px] object-cover hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                 </div>
               </div>
 
               {/* Service Content */}
-              <div className={`${index % 2 === 1 ? 'lg:col-start-1' : ''}`}>
+              <div className={`${index % 2 === 1 ? 'md:col-start-1' : ''}`}>
                 <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-orange-500/20 rounded-2xl flex items-center justify-center">
                     <service.icon className="w-6 h-6 sm:w-8 sm:h-8 text-orange-400" />

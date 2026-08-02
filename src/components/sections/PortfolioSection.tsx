@@ -15,12 +15,11 @@ const PortfolioSection = () => {
 
   return (
     <section id="portfolio" className="py-20 sm:py-24 md:py-32 bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center mb-16 sm:mb-20 md:mb-24">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extralight text-white mb-12 sm:mb-16 leading-tight tracking-tight drop-shadow-2xl">
-            Our
-            <br />
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl font-extralight text-white mb-12 sm:mb-16 leading-tight tracking-tight drop-shadow-2xl">
+            Our{' '}
             <span className="font-light text-orange-400">Portfolio</span>
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed font-light drop-shadow-lg px-4">
@@ -109,7 +108,7 @@ const PortfolioSection = () => {
                   </p>
 
                   {/* Project Stats */}
-                  <div className="grid grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-10">
+                  <div className="grid grid-cols-1 xs:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-10">
                     <div>
                       <div className="text-xl sm:text-2xl font-extralight text-orange-400 mb-1 sm:mb-2 drop-shadow-lg">
                         {project.annual_savings_amount ? `NLe ${project.annual_savings_amount.toLocaleString()}/year` : 'N/A'}

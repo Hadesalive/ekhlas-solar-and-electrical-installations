@@ -16,11 +16,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { useProducts, useDeleteProduct, useProductCategories, useCreateCategory, useDeleteCategory } from "@/hooks/useQueries";
+import { useProducts, useDeleteProduct, useProductCategories, useCreateCategory, useUpdateCategory, useDeleteCategory } from "@/hooks/useQueries";
 import { Product as DatabaseProduct } from "@/types/database";
 import LoadingSkeleton from "./LoadingSkeleton";
-import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/lib/supabase";
 import { formatCurrency } from "@/lib/currency";
 
 // Using DatabaseProduct interface from types/database.ts
@@ -44,28 +42,15 @@ export default function ProductsTab({ onAddProduct, onEditProduct }: ProductsTab
   const [itemsPerPage] = useState(10);
 
 
-  // Get company currency preference
-  const { data: companySettings } = useQuery({
-    queryKey: ['companySettings'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('company_settings')
-        .select('currency, timezone')
-        .limit(1)
-        .single();
-
-      if (error || !data) return { currency: 'SLE', timezone: 'Africa/Freetown' };
-      return data;
-    }
-  });
-
-  const userCurrency = companySettings?.currency || 'SLE';
+  // Currency is fixed to Sierra Leone Leone (SLE) for this deployment
+  const userCurrency = 'SLE';
 
   // Database queries
   const { data: products, isLoading } = useProducts();
   const { data: categories } = useProductCategories();
   const deleteProduct = useDeleteProduct();
   const createCategory = useCreateCategory();
+  const updateCategory = useUpdateCategory();
   const deleteCategory = useDeleteCategory();
 
   // Category form state
@@ -73,6 +58,7 @@ export default function ProductsTab({ onAddProduct, onEditProduct }: ProductsTab
     name: '',
     description: ''
   });
+  const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
 
   // Show loading state
   if (isLoading) return <LoadingSkeleton type="table" rows={5} />;
@@ -156,18 +142,39 @@ export default function ProductsTab({ onAddProduct, onEditProduct }: ProductsTab
 
   const handleAddCategory = async () => {
     if (!newCategoryForm.name.trim()) return;
-    
+
     try {
-      await createCategory.mutateAsync({
-        name: newCategoryForm.name.trim(),
-        description: newCategoryForm.description.trim() || null,
-        parent_id: null
-      });
-      
+      if (editingCategoryId) {
+        await updateCategory.mutateAsync({
+          id: editingCategoryId,
+          updates: {
+            name: newCategoryForm.name.trim(),
+            description: newCategoryForm.description.trim() || null,
+          }
+        });
+        setEditingCategoryId(null);
+      } else {
+        await createCategory.mutateAsync({
+          name: newCategoryForm.name.trim(),
+          description: newCategoryForm.description.trim() || null,
+          parent_id: null
+        });
+      }
+
       setNewCategoryForm({ name: '', description: '' });
     } catch {
-      // console.error('Failed to create category:', error);
+      // console.error('Failed to save category:', error);
     }
+  };
+
+  const handleStartEditCategory = (category: { id: string; name: string; description: string | null }) => {
+    setEditingCategoryId(category.id);
+    setNewCategoryForm({ name: category.name, description: category.description || '' });
+  };
+
+  const handleCancelEditCategory = () => {
+    setEditingCategoryId(null);
+    setNewCategoryForm({ name: '', description: '' });
   };
 
   const handleDeleteCategory = async (categoryId: string) => {
@@ -186,14 +193,14 @@ export default function ProductsTab({ onAddProduct, onEditProduct }: ProductsTab
     <>
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100">Products</h2>
             <p className="text-gray-600 dark:text-gray-400 mt-1">Manage your product inventory</p>
           </div>
-          <div className="flex items-center space-x-3">
-            <Button 
-              onClick={() => setShowCategoryModal(true)} 
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              onClick={() => setShowCategoryModal(true)}
               variant="outline" 
               className="border-gray-200 dark:border-gray-700"
             >
@@ -208,32 +215,34 @@ export default function ProductsTab({ onAddProduct, onEditProduct }: ProductsTab
         </div>
 
         {/* Search and Filters */}
-        <div className="flex items-center space-x-4">
-          <div className="relative flex-1 max-w-md">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <div className="relative flex-1 sm:max-w-md">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
             <Input
               placeholder="Search products..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"
+              className="pl-10 w-full bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"
             />
           </div>
-          <select
-            value={filterCategory}
-            onChange={(e) => handleFilterChange(e.target.value)}
-            className="px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
-          >
-            <option value="all">All Categories</option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
-              </option>
-            ))}
-          </select>
-          <Button variant="outline" className="border-gray-200 dark:border-gray-700">
-            <FilterList className="w-4 h-4 mr-2" />
-            Filters
-          </Button>
+          <div className="flex items-center gap-3">
+            <select
+              value={filterCategory}
+              onChange={(e) => handleFilterChange(e.target.value)}
+              className="flex-1 sm:flex-none px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+            >
+              <option value="all">All Categories</option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+            <Button variant="outline" className="border-gray-200 dark:border-gray-700 flex-shrink-0">
+              <FilterList className="w-4 h-4 mr-2" />
+              Filters
+            </Button>
+          </div>
         </div>
 
         {/* Products Table */}
@@ -627,7 +636,10 @@ export default function ProductsTab({ onAddProduct, onEditProduct }: ProductsTab
               </div>
               <Button
                 variant="ghost"
-                onClick={() => setShowCategoryModal(false)}
+                onClick={() => {
+                  setShowCategoryModal(false);
+                  handleCancelEditCategory();
+                }}
                 className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700"
               >
                 <X className="w-5 h-5" />
@@ -637,7 +649,9 @@ export default function ProductsTab({ onAddProduct, onEditProduct }: ProductsTab
             <div className="p-6 space-y-6">
               {/* Add New Category Form */}
               <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
-                <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">Add New Category</h3>
+                <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">
+                  {editingCategoryId ? 'Edit Category' : 'Add New Category'}
+                </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="newCategoryName">Category Name</Label>
@@ -660,15 +674,30 @@ export default function ProductsTab({ onAddProduct, onEditProduct }: ProductsTab
                     />
                   </div>
                 </div>
-                <div className="mt-4">
-                  <Button 
+                <div className="mt-4 flex items-center gap-3">
+                  <Button
                     onClick={handleAddCategory}
-                    disabled={!newCategoryForm.name.trim() || createCategory.isPending}
+                    disabled={!newCategoryForm.name.trim() || createCategory.isPending || updateCategory.isPending}
                     className="bg-blue-600 hover:bg-blue-700 text-white"
                   >
-                    <Add className="w-4 h-4 mr-2" />
-                    {createCategory.isPending ? 'Adding...' : 'Add Category'}
+                    {editingCategoryId ? (
+                      <Edit className="w-4 h-4 mr-2" />
+                    ) : (
+                      <Add className="w-4 h-4 mr-2" />
+                    )}
+                    {editingCategoryId
+                      ? (updateCategory.isPending ? 'Saving...' : 'Save Changes')
+                      : (createCategory.isPending ? 'Adding...' : 'Add Category')}
                   </Button>
+                  {editingCategoryId && (
+                    <Button
+                      variant="ghost"
+                      onClick={handleCancelEditCategory}
+                      className="text-gray-600 dark:text-gray-300"
+                    >
+                      Cancel
+                    </Button>
+                  )}
                 </div>
               </div>
 
@@ -714,10 +743,11 @@ export default function ProductsTab({ onAddProduct, onEditProduct }: ProductsTab
                             </td>
                             <td className="px-6 py-4">
                               <div className="flex items-center space-x-2">
-                                <Button 
-                                  variant="ghost" 
-                                  size="sm" 
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
                                   className="h-8 w-8 p-0"
+                                  onClick={() => handleStartEditCategory(category)}
                                 >
                                   <Edit className="w-4 h-4" />
                                 </Button>

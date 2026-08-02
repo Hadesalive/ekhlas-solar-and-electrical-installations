@@ -3,12 +3,13 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Sun, Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
 
 function LoginContent() {
   const [email, setEmail] = useState('');
@@ -69,9 +70,14 @@ function LoginContent() {
       <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-2xl">
-              <Sun className="w-8 h-8 text-white" />
-            </div>
+            <Image
+              src="/logo-icon.png"
+              alt="Ekhlas Solar"
+              width={98}
+              height={60}
+              className="h-16 w-auto"
+              priority
+            />
           </div>
           <h1 className="text-3xl font-extralight text-white mb-2">Welcome Back</h1>
           <p className="text-white/70 font-light">

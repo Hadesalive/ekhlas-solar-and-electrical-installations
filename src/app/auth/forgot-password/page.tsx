@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { SolarPower, Email, ArrowBack } from '@mui/icons-material';
+import { Email, ArrowBack } from '@mui/icons-material';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -46,9 +47,13 @@ export default function ForgotPasswordPage() {
         {/* Logo and Brand */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg">
-              <SolarPower className="w-8 h-8 text-white" />
-            </div>
+            <Image
+              src="/logo-icon.png"
+              alt="Ekhlas Solar"
+              width={98}
+              height={60}
+              className="h-16 w-auto"
+            />
           </div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Reset Password</h1>
           <p className="text-gray-600 dark:text-gray-400 mt-2">

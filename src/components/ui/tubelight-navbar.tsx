@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useEffect, useState, useRef, useCallback } from "react"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { 
   Home, 
@@ -130,14 +131,21 @@ export function NavBar({ className }: NavBarProps) {
           ? "bg-white/10 backdrop-blur-sm border-white/10" 
           : "bg-transparent backdrop-blur-none border-transparent"
       )}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Company Logo/Name */}
-            <div className="flex items-center">
+            <div className="flex items-center gap-2">
+              <Image
+                src="/logo-icon.png"
+                alt="Ekhlas Solar"
+                width={72}
+                height={44}
+                className="h-9 sm:h-11 w-auto"
+                priority
+              />
               <h1 className="text-lg sm:text-xl md:text-2xl font-light text-white">
                 Ekhlas <span className="text-orange-400">Solar</span>
               </h1>
-
             </div>
 
             {/* Navigation Items - Desktop */}

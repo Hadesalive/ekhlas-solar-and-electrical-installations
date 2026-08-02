@@ -68,12 +68,12 @@ export default function PortfolioDetailsPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/60" />
         </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center text-white">
+        <div className="relative z-10 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 text-center text-white">
           <Badge className="bg-orange-500/90 text-white px-4 py-2 rounded-none text-lg mb-6">
             {portfolioItem.category}
           </Badge>
           
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extralight text-white leading-tight mb-6 sm:mb-8 tracking-tight drop-shadow-2xl">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl font-extralight text-white leading-tight mb-6 sm:mb-8 tracking-tight drop-shadow-2xl">
             {portfolioItem.title}
           </h1>
 
@@ -114,7 +114,7 @@ export default function PortfolioDetailsPage() {
 
       {/* Project Details */}
       <section className="py-16 sm:py-20 bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-12">
@@ -315,11 +315,11 @@ export default function PortfolioDetailsPage() {
               <div className="space-y-4">
                 <div className="flex items-center gap-3 text-white/80">
                   <Phone className="w-5 h-5 text-orange-400" />
-                  <span>+232 77 593 479</span>
+                  <span>+232 77 588 528, +232 79 088 995</span>
                 </div>
                 <div className="flex items-center gap-3 text-white/80">
                   <MessageCircle className="w-5 h-5 text-orange-400" />
-                  <span>WhatsApp: +232 77 593 479</span>
+                  <span>WhatsApp: +232 77 588 528</span>
                 </div>
               </div>
               

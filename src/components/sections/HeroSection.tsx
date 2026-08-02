@@ -20,11 +20,10 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/50" />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center text-white flex flex-col justify-center min-h-screen -mt-8 sm:-mt-12 md:-mt-16">
+      <div className="relative z-10 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 text-center text-white flex flex-col justify-center min-h-screen -mt-8 sm:-mt-12 md:-mt-16">
         {/* Tesla-style main headline with company colors */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extralight text-white leading-tight mb-6 sm:mb-8 tracking-tight drop-shadow-2xl">
-          Solar Energy
-          <br />
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-extralight text-white leading-tight mb-6 sm:mb-8 tracking-tight drop-shadow-2xl">
+          Solar Energy{' '}
           <span className="font-light text-orange-400">Made Simple</span>
         </h1>
 
@@ -53,7 +52,7 @@ const HeroSection = () => {
         </div>
 
         {/* Tesla-style trust indicators with company colors - Better mobile layout */}
-        <div className="grid grid-cols-3 gap-4 xs:gap-6 sm:gap-12 md:gap-16 lg:gap-20 max-w-5xl mx-auto px-2 sm:px-4">
+        <div className="grid grid-cols-1 xs:grid-cols-3 gap-4 xs:gap-6 sm:gap-12 md:gap-16 lg:gap-20 max-w-5xl mx-auto px-2 sm:px-4">
           <div className="text-center">
             <div className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-extralight text-orange-400 mb-2 xs:mb-3 sm:mb-4 drop-shadow-lg">25+</div>
             <div className="text-xs xs:text-sm sm:text-base text-white/80 font-light">Years Experience</div>

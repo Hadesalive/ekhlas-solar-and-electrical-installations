@@ -1,20 +1,30 @@
 "use client";
 
+import Image from "next/image"
 import { Facebook, Twitter, Instagram, LinkedIn, Phone, LocationOn, Schedule } from "@mui/icons-material"
 
 export function Footer() {
   return (
     <footer className="bg-black text-white border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 py-16 sm:py-20">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 sm:gap-16 mb-12 sm:mb-16">
           {/* Company Info */}
           <div className="lg:col-span-2">
-            <h3 className="text-2xl sm:text-3xl font-light text-white mb-6 sm:mb-8">
-              Ekhlas <span className="text-orange-400">Solar</span>
-            </h3>
+            <div className="flex items-center gap-3 mb-6 sm:mb-8">
+              <Image
+                src="/logo-icon.png"
+                alt="Ekhlas Solar"
+                width={98}
+                height={60}
+                className="h-12 sm:h-14 w-auto"
+              />
+              <h3 className="text-2xl sm:text-3xl font-light text-white">
+                Ekhlas <span className="text-orange-400">Solar</span>
+              </h3>
+            </div>
             <p className="text-white/70 text-sm sm:text-base leading-relaxed font-light mb-6 sm:mb-8 max-w-md">
-              Solar & electrical installations in Freetown, Sierra Leone — professional,
+              Solar & electrical installations in Waterloo, Sierra Leone — professional,
               reliable service from Ekhlas Solar & Electrical Installations Company.
             </p>
             <div className="flex space-x-4">
@@ -96,7 +106,8 @@ export function Footer() {
             </div>
             <div>
               <div className="text-sm sm:text-base font-medium text-white">Phone</div>
-              <div className="text-xs sm:text-sm text-white/70">+232 77 593 479</div>
+              <div className="text-xs sm:text-sm text-white/70">+232 77 588 528</div>
+              <div className="text-xs sm:text-sm text-white/70">+232 79 088 995</div>
             </div>
           </div>
 
@@ -106,8 +117,8 @@ export function Footer() {
             </div>
             <div>
               <div className="text-sm sm:text-base font-medium text-white">Address</div>
-              <div className="text-xs sm:text-sm text-white/70">13A Sander Street, Middle Floor</div>
-              <div className="text-xs sm:text-sm text-white/70">Freetown, Sierra Leone</div>
+              <div className="text-xs sm:text-sm text-white/70">44A Banga Farm</div>
+              <div className="text-xs sm:text-sm text-white/70">Waterloo, Sierra Leone</div>
             </div>
           </div>
           

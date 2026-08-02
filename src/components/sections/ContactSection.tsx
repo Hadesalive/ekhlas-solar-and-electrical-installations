@@ -48,7 +48,7 @@ const ContactSection = () => {
       const encodedMessage = encodeURIComponent(whatsappMessage);
       
       // WhatsApp API URL with the Sierra Leone number
-      const whatsappUrl = `https://wa.me/23277593479?text=${encodedMessage}`;
+      const whatsappUrl = `https://wa.me/23277588528?text=${encodedMessage}`;
       
       // Open WhatsApp with the pre-filled message
       window.open(whatsappUrl, '_blank');
@@ -76,12 +76,11 @@ const ContactSection = () => {
 
   return (
     <section id="contact" className="py-20 sm:py-24 md:py-32 bg-black text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center mb-16 sm:mb-20 md:mb-24">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extralight text-white mb-12 sm:mb-16 leading-tight tracking-tight drop-shadow-2xl">
-            Get In
-            <br />
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl font-extralight text-white mb-12 sm:mb-16 leading-tight tracking-tight drop-shadow-2xl">
+            Get In{' '}
             <span className="font-light text-orange-400">Touch</span>
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed font-light drop-shadow-lg px-4">
@@ -89,7 +88,7 @@ const ContactSection = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 sm:gap-16 md:gap-20">
+        <div className="grid md:grid-cols-2 gap-12 sm:gap-16 md:gap-20">
           {/* Contact Form */}
           <div>
             <Card className="border border-white/20 shadow-lg bg-gray-900/50 backdrop-blur-sm rounded-none">
@@ -240,8 +239,8 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <div className="text-base sm:text-lg font-medium text-white mb-1">Phone</div>
-                    <div className="text-sm sm:text-base text-white/70">+232 77 593 479</div>
-                    <div className="text-sm sm:text-base text-white/70">Available 24/7</div>
+                    <div className="text-sm sm:text-base text-white/70">+232 77 588 528</div>
+                    <div className="text-sm sm:text-base text-white/70">+232 79 088 995</div>
                   </div>
                 </div>
 
@@ -251,8 +250,8 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <div className="text-base sm:text-lg font-medium text-white mb-1">Address</div>
-                    <div className="text-sm sm:text-base text-white/70">13A Sander Street, Middle Floor</div>
-                    <div className="text-sm sm:text-base text-white/70">Freetown, Sierra Leone</div>
+                    <div className="text-sm sm:text-base text-white/70">44A Banga Farm</div>
+                    <div className="text-sm sm:text-base text-white/70">Waterloo, Sierra Leone</div>
                   </div>
                 </div>
                 
@@ -282,7 +281,7 @@ const ContactSection = () => {
                 Prefer to chat directly? Send us a WhatsApp message for instant response.
               </p>
               <Button 
-                onClick={() => window.open('https://wa.me/23277593479?text=Hi! I\'m interested in solar services.', '_blank')}
+                onClick={() => window.open('https://wa.me/23277588528?text=Hi! I\'m interested in solar services.', '_blank')}
                 className="w-full bg-green-600 hover:bg-green-700 text-white border-0 py-3 sm:py-4 text-sm sm:text-base font-medium rounded-none shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105"
               >
                 <WhatsApp className="mr-2 w-4 h-4" />
@@ -299,7 +298,7 @@ const ContactSection = () => {
                 For urgent maintenance or emergency repairs, call our 24/7 hotline.
               </p>
               <div className="text-xl sm:text-2xl font-medium text-white mb-2">
-                +232 77 593 479
+                +232 77 588 528
               </div>
               <div className="text-xs sm:text-sm text-white/60">
                 Available 24 hours, 7 days a week

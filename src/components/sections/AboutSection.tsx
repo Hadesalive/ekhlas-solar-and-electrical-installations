@@ -27,12 +27,11 @@ const achievements = [
 const AboutSection = () => {
   return (
     <section id="about" className="py-20 sm:py-24 md:py-32 bg-black text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center mb-16 sm:mb-20 md:mb-24">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extralight text-white mb-12 sm:mb-16 leading-tight tracking-tight drop-shadow-2xl">
-            About Our
-            <br />
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl font-extralight text-white mb-12 sm:mb-16 leading-tight tracking-tight drop-shadow-2xl">
+            About Our{' '}
             <span className="font-light text-orange-400">Company</span>
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed font-light drop-shadow-lg px-4">
@@ -41,7 +40,7 @@ const AboutSection = () => {
         </div>
 
         {/* Company Story */}
-        <div className="grid lg:grid-cols-2 gap-12 sm:gap-16 md:gap-20 items-center mb-20 sm:mb-24 md:mb-32">
+        <div className="grid md:grid-cols-2 gap-12 sm:gap-16 md:gap-20 items-center mb-20 sm:mb-24 md:mb-32">
           <div>
             <h3 className="text-3xl sm:text-4xl font-extralight text-white mb-6 sm:mb-8 tracking-tight drop-shadow-lg">
               Our Mission
@@ -73,7 +72,7 @@ const AboutSection = () => {
         </div>
 
         {/* Achievements */}
-        <div className="grid md:grid-cols-3 gap-8 sm:gap-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12">
           {achievements.map((achievement, index) => {
             const Icon = achievement.icon;
             return (

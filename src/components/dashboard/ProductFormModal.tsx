@@ -117,7 +117,7 @@ export default function ProductFormModal({ open, editingProduct, onClose }: Prod
       warranty_months: null,
       supplier_info: null,
       image_urls: productMedia.filter(m => m.type === 'image').map(m => m.url),
-      primary_image_url: productMedia.find(m => m.type === 'image')?.url || null,
+      primary_image_url: productMedia.find(m => m.isPrimary)?.url || productMedia.find(m => m.type === 'image')?.url || null,
       video_urls: productMedia.filter(m => m.type === 'video').map(m => m.url),
       media_metadata: null,
     };

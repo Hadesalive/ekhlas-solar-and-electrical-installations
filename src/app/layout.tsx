@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Ekhlas Solar",
-  description: "Solar & electrical installation services in Freetown, Sierra Leone.",
+  description: "Solar & electrical installation services in Waterloo, Sierra Leone.",
 };
 
 export default function RootLayout({

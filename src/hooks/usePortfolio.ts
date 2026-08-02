@@ -303,7 +303,7 @@ export const useUpdatePortfolioProject = () => {
 // Delete portfolio project
 export const useDeletePortfolioProject = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase
@@ -323,6 +323,126 @@ export const useDeletePortfolioProject = () => {
       queryClient.invalidateQueries({ queryKey: ['portfolio-projects'] });
       queryClient.invalidateQueries({ queryKey: ['portfolio-stats'] });
       queryClient.invalidateQueries({ queryKey: ['portfolio-project', id] });
+    },
+  });
+};
+
+// Create a portfolio project feature (bullet point)
+export const useCreatePortfolioFeature = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (feature: Omit<PortfolioFeature, 'id'>) => {
+      const { data, error } = await supabase
+        .from('portfolio_features')
+        .insert([feature])
+        .select()
+        .single();
+
+      if (error) {
+        // console.error('Error creating portfolio feature:', error);
+        throw error;
+      }
+
+      return data;
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['portfolio-project', data.project_id] });
+    },
+  });
+};
+
+// Delete a portfolio project feature
+export const useDeletePortfolioFeature = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id }: { id: string; project_id: string }) => {
+      const { error } = await supabase
+        .from('portfolio_features')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        // console.error('Error deleting portfolio feature:', error);
+        throw error;
+      }
+    },
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['portfolio-project', variables.project_id] });
+    },
+  });
+};
+
+// Create a portfolio project testimonial
+export const useCreatePortfolioTestimonial = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (testimonial: Omit<PortfolioTestimonial, 'id' | 'created_at'>) => {
+      const { data, error } = await supabase
+        .from('portfolio_testimonials')
+        .insert([{ ...testimonial, created_at: new Date().toISOString() }])
+        .select()
+        .single();
+
+      if (error) {
+        // console.error('Error creating portfolio testimonial:', error);
+        throw error;
+      }
+
+      return data;
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['portfolio-project', data.project_id] });
+    },
+  });
+};
+
+// Update a portfolio project testimonial
+export const useUpdatePortfolioTestimonial = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id, project_id, ...updates }: Partial<PortfolioTestimonial> & { id: string; project_id: string }) => {
+      const { data, error } = await supabase
+        .from('portfolio_testimonials')
+        .update(updates)
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) {
+        // console.error('Error updating portfolio testimonial:', error);
+        throw error;
+      }
+
+      return { ...data, project_id };
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['portfolio-project', data.project_id] });
+    },
+  });
+};
+
+// Delete a portfolio project testimonial
+export const useDeletePortfolioTestimonial = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id }: { id: string; project_id: string }) => {
+      const { error } = await supabase
+        .from('portfolio_testimonials')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        // console.error('Error deleting portfolio testimonial:', error);
+        throw error;
+      }
+    },
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['portfolio-project', variables.project_id] });
     },
   });
 };

@@ -119,8 +119,8 @@ export default function ShopPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/50" />
         </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center text-white">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extralight text-white leading-tight mb-6 sm:mb-8 tracking-tight drop-shadow-2xl">
+        <div className="relative z-10 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 text-center text-white">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl font-extralight text-white leading-tight mb-6 sm:mb-8 tracking-tight drop-shadow-2xl">
             Solar Equipment
             <br />
             <span className="font-light text-orange-400">Shop</span>
@@ -153,7 +153,7 @@ export default function ShopPage() {
       
       {/* Shop Content */}
       <section className="py-16 sm:py-20 bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Search and Controls */}
           <div className="flex flex-col gap-4 sm:gap-6 mb-8 sm:mb-12">
             {/* Search Bar - Full width on mobile */}

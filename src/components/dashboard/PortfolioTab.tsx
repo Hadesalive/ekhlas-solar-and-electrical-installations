@@ -5,20 +5,21 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
-import { 
-  Plus, 
-  Search, 
-  Edit, 
-  Trash2, 
-  Eye, 
-  Calendar, 
-  MapPin, 
+import {
+  Plus,
+  Search,
+  Edit,
+  Trash2,
+  Eye,
+  Calendar,
+  MapPin,
   Star,
   Grid3X3,
   List,
   Filter,
   X,
-  Loader2
+  Loader2,
+  ListChecks
 } from 'lucide-react';
 import { usePortfolioProjects, usePortfolioStats, usePortfolioSearch, PortfolioProject, useCreatePortfolioProject, useUpdatePortfolioProject, useDeletePortfolioProject } from '@/hooks/usePortfolio';
 import { portfolioProjectFormSchema, type PortfolioProjectFormData } from '@/schemas/portfolio';
@@ -26,6 +27,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useToast, Toast } from '@/components/ui/toast';
 import { ProductMediaUpload, ProductMedia } from '@/components/ui/product-media-upload';
+import PortfolioContentModal from './PortfolioContentModal';
 
 const categories = ['All', 'Residential', 'Commercial', 'Off-Grid', 'Water Pumping', 'Hybrid', 'Street Lighting'];
 const statuses = ['All', 'Published', 'Draft', 'Archived'];
@@ -38,6 +40,7 @@ export default function PortfolioTab() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingItem, setEditingItem] = useState<PortfolioProject | null>(null);
   const [portfolioMedia, setPortfolioMedia] = useState<ProductMedia[]>([]);
+  const [contentModalItem, setContentModalItem] = useState<PortfolioProject | null>(null);
 
   const { toast, toasts } = useToast();
 
@@ -404,6 +407,15 @@ export default function PortfolioTab() {
                         <Button
                           variant="outline"
                           size="sm"
+                          onClick={() => setContentModalItem(item)}
+                          title="Manage features & testimonials"
+                          className="border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl"
+                        >
+                          <ListChecks className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
                           onClick={() => handleDelete(item.id)}
                           className="border-red-200 dark:border-red-600 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl"
                         >
@@ -471,6 +483,15 @@ export default function PortfolioTab() {
                         >
                           <Edit className="w-4 h-4 mr-2" />
                           Edit
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setContentModalItem(item)}
+                          className="w-full border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl"
+                        >
+                          <ListChecks className="w-4 h-4 mr-2" />
+                          Content
                         </Button>
                         <Button
                           variant="outline"
@@ -560,7 +581,7 @@ export default function PortfolioTab() {
                   )}
                 </div>
                 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="category">Category</Label>
                     <select 
@@ -594,7 +615,7 @@ export default function PortfolioTab() {
                   </div>
                 </div>
                 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="location">Location</Label>
                     <Input
@@ -622,7 +643,7 @@ export default function PortfolioTab() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="system_size_kw">System Size (kW)</Label>
                     <Input
@@ -653,7 +674,7 @@ export default function PortfolioTab() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="project_cost">Project Cost</Label>
                     <Input
@@ -685,7 +706,7 @@ export default function PortfolioTab() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="rating">Rating (1-5)</Label>
                     <Input
@@ -761,6 +782,15 @@ export default function PortfolioTab() {
               </form>
             </div>
           </div>
+        )}
+
+        {/* Manage Features & Testimonials Modal */}
+        {contentModalItem && (
+          <PortfolioContentModal
+            project={contentModalItem}
+            onClose={() => setContentModalItem(null)}
+            toast={toast}
+          />
         )}
       </div>
     </>

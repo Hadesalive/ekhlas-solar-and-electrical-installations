@@ -1,6 +1,7 @@
 "use client";
 
-import { Sun, Package, Image as ImageIcon, LogOut } from "lucide-react";
+import Image from "next/image";
+import { Package, Image as ImageIcon, LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
 
@@ -25,24 +26,28 @@ export default function DashboardHeader({ activeTab, onTabChange }: DashboardHea
 
   return (
     <div className="flex items-center justify-between gap-2 sm:gap-4">
-      <div className="flex items-center space-x-2">
-        <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center shadow-sm">
-          <Sun className="w-4 h-4 text-white" />
-        </div>
-        <div>
-          <h1 className="text-sm font-semibold text-gray-900 dark:text-gray-100 leading-tight">
+      <div className="flex items-center space-x-2 min-w-0 flex-shrink-0">
+        <Image
+          src="/logo-icon.png"
+          alt="Ekhlas Solar"
+          width={52}
+          height={32}
+          className="h-8 w-auto flex-shrink-0"
+        />
+        <div className="hidden xs:block min-w-0">
+          <h1 className="text-sm font-semibold text-gray-900 dark:text-gray-100 leading-tight truncate">
             Ekhlas <span className="text-orange-500">Solar</span>
           </h1>
           <p className="text-xs text-gray-500 dark:text-gray-400 leading-tight">Admin</p>
         </div>
       </div>
 
-      <div className="flex items-center space-x-1 bg-gray-100/50 dark:bg-gray-800/50 rounded-2xl p-1.5 backdrop-blur-sm">
+      <div className="flex items-center space-x-1 bg-gray-100/50 dark:bg-gray-800/50 rounded-2xl p-1.5 backdrop-blur-sm flex-shrink-0">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => onTabChange(tab.id)}
-            className={`relative px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+            className={`relative px-2.5 sm:px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
               activeTab === tab.id
                 ? "text-orange-600 bg-white dark:bg-gray-700 shadow-sm"
                 : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-700/50"
@@ -50,7 +55,7 @@ export default function DashboardHeader({ activeTab, onTabChange }: DashboardHea
           >
             <div className="flex items-center space-x-2">
               <tab.icon className="w-4 h-4" />
-              <span>{tab.label}</span>
+              <span className="hidden xs:inline">{tab.label}</span>
             </div>
           </button>
         ))}
@@ -58,7 +63,7 @@ export default function DashboardHeader({ activeTab, onTabChange }: DashboardHea
 
       <button
         onClick={handleSignOut}
-        className="w-9 h-9 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors shadow-sm"
+        className="w-9 h-9 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors shadow-sm flex-shrink-0"
         title="Sign out"
       >
         <LogOut className="w-4 h-4" />
