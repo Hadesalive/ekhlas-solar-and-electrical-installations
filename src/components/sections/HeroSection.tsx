@@ -52,18 +52,18 @@ const HeroSection = () => {
         </div>
 
         {/* Tesla-style trust indicators with company colors - Better mobile layout */}
-        <div className="grid grid-cols-1 xs:grid-cols-3 gap-4 xs:gap-6 sm:gap-12 md:gap-16 lg:gap-20 max-w-5xl mx-auto px-2 sm:px-4">
+        <div className="grid grid-cols-3 gap-2 xs:gap-6 sm:gap-12 md:gap-16 lg:gap-20 max-w-5xl mx-auto px-2 sm:px-4">
           <div className="text-center">
-            <div className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-extralight text-orange-400 mb-2 xs:mb-3 sm:mb-4 drop-shadow-lg">25+</div>
-            <div className="text-xs xs:text-sm sm:text-base text-white/80 font-light">Years Experience</div>
+            <div className="text-xl xs:text-3xl sm:text-4xl md:text-5xl font-extralight text-orange-400 mb-2 xs:mb-3 sm:mb-4 drop-shadow-lg">25+</div>
+            <div className="text-[11px] xs:text-sm sm:text-base text-white/80 font-light">Years Experience</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-extralight text-orange-400 mb-2 xs:mb-3 sm:mb-4 drop-shadow-lg">4.9★</div>
-            <div className="text-xs xs:text-sm sm:text-base text-white/80 font-light">Customer Rating</div>
+            <div className="text-xl xs:text-3xl sm:text-4xl md:text-5xl font-extralight text-orange-400 mb-2 xs:mb-3 sm:mb-4 drop-shadow-lg">4.9★</div>
+            <div className="text-[11px] xs:text-sm sm:text-base text-white/80 font-light">Customer Rating</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-extralight text-orange-400 mb-2 xs:mb-3 sm:mb-4 drop-shadow-lg">24/7</div>
-            <div className="text-xs xs:text-sm sm:text-base text-white/80 font-light">Support</div>
+            <div className="text-xl xs:text-3xl sm:text-4xl md:text-5xl font-extralight text-orange-400 mb-2 xs:mb-3 sm:mb-4 drop-shadow-lg">24/7</div>
+            <div className="text-[11px] xs:text-sm sm:text-base text-white/80 font-light">Support</div>
           </div>
         </div>
       </div>
