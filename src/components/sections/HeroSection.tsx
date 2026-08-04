@@ -7,10 +7,10 @@ const HERO_IMAGE = "https://images.unsplash.com/photo-1509391366360-2e959784a276
 
 const HeroSection = () => {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black pt-0 sm:pt-4 md:pt-8 lg:pt-12">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black pt-20 sm:pt-24">
       {/* Background Image - Tesla style with sophisticated treatment */}
       <div className="absolute inset-0 w-full h-full">
-        <img 
+        <img
           src={HERO_IMAGE}
           alt="Solar panels on modern home roof"
           className="w-full h-full object-cover"
@@ -20,7 +20,7 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/50" />
       </div>
 
-      <div className="relative z-10 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 text-center text-white flex flex-col justify-center min-h-screen -mt-8 sm:-mt-12 md:-mt-16">
+      <div className="relative z-10 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 text-center text-white flex flex-col">
         {/* Tesla-style main headline with company colors */}
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-extralight text-white leading-tight mb-6 sm:mb-8 tracking-tight drop-shadow-2xl">
           Solar Energy{' '}
